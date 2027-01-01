@@ -19,18 +19,18 @@ Não mexe em registro milagroso nem em serviço crítico. Não desativa Windows 
 PowerShell como administrador:
 
 ```powershell
-irm "https://raw.githubusercontent.com/AzaelJr/azaeljr-debloat/main/AzaelJr-Debloat.ps1" | iex
+irm "https://raw.githubusercontent.com/AzaelJr/AJ/main/d.ps1" | iex
 ```
 
 Simular sem aplicar nada:
 
 ```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/AzaelJr/azaeljr-debloat/main/AzaelJr-Debloat.ps1"))) -WhatIf
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/AzaelJr/AJ/main/d.ps1"))) -WhatIf
 ```
 
-Ou baixe `AzaelJr-Debloat.ps1`, botão direito, Executar com PowerShell como administrador.
+Ou baixe `d.ps1`, botão direito, Executar com PowerShell como administrador.
 
 Reinicie no fim.
 
 ## Repositório
-`AzaelJr/azaeljr-debloat`
+`AzaelJr/AJ`
