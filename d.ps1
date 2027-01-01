@@ -95,6 +95,16 @@ foreach ($svc in 'DiagTrack','dmwappushservice','MapsBroker','RetailDemo') {
   Aplicar "Desativar $svc" { Set-Service $svc -StartupType Disabled -ErrorAction SilentlyContinue }
 }
 
+Titulo "Comandos de desempenho e reparo"
+# powercfg -h off ja aplicado na secao de energia (hibernacao desligada)
+Aplicar "Limpeza de disco (cleanmgr /sagerun:1)" { cleanmgr /sagerun:1 | Out-Null }
+Aplicar "Relogio da plataforma (bcdedit useplatformclock)" { bcdedit /set useplatformclock true | Out-Null }
+Aplicar "Verificar arquivos do sistema (sfc /scannow)" { sfc /scannow }
+Aplicar "Tarefas de ociosidade (ProcessIdleTasks)" { Start-Process Rundll32.exe -ArgumentList 'advapi32.dll,ProcessIdleTasks' -Wait }
+Aplicar "Redefinir Winsock (netsh winsock reset)" { netsh winsock reset | Out-Null }
+Aplicar "Reparar imagem do Windows (DISM restorehealth)" { dism /online /cleanup-image /restorehealth }
+Aplicar "Otimizar unidade C: (defrag /O)" { defrag C: /O }
+
 Write-Host ""
 Write-Host "Pronto. Reinicie para aplicar tudo." -ForegroundColor Red
 Write-Host "Pensou em formatar? Nao formata. Chama o Azael Jr." -ForegroundColor DarkRed
