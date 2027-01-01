@@ -1,7 +1,5 @@
 # AzaelJr Debloat — Otimização Windows 11
 
-![Fundo circuito vermelho/roxo](fundo-circuito-vermelho-roxo.jpg)
-
 Otimização conservadora do Windows 11, no padrão Azael Jr: vermelho/preto sobre circuito.
 
 **Pensou em formatar? Não formata. Chama o Azael Jr.**
