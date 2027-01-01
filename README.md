@@ -1,6 +1,6 @@
 # AzaelJr Debloat — Otimização Windows 11
 
-Otimização conservadora do Windows 11, no padrão Azael Jr: vermelho/preto sobre circuito.
+Otimização conservadora do Windows 11, no padrão Azael Jr.
 
 **Pensou em formatar? Não formata. Chama o Azael Jr.**
 
