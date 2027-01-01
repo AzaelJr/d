@@ -78,8 +78,10 @@ if (-not $SemPontoRestauracao) {
 
 Titulo "Energia: desempenho maximo"
 Aplicar "Plano desempenho maximo" {
-  powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 | Out-Null
-  powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61 | Out-Null
+  $saida = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
+  if ($saida -match '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}') {
+    powercfg /setactive $Matches[0] | Out-Null
+  }
   powercfg /change standby-timeout-ac 0 | Out-Null
   powercfg /change monitor-timeout-ac 15 | Out-Null
   powercfg /hibernate off | Out-Null
@@ -136,7 +138,11 @@ Aplicar "Temporarios" {
   Remove-Item "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
   Remove-Item 'C:\Windows\Temp\*' -Recurse -Force -ErrorAction SilentlyContinue
 }
-Aplicar "Limpeza de disco (cleanmgr /sagerun:1)" { cleanmgr /sagerun:1 | Out-Null }
+Aplicar "Limpeza de disco (cleanmgr preset 1)" {
+  $chaves = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches'
+  Get-ChildItem $chaves | ForEach-Object { Set-ItemProperty $_.PsPath StateFlags0001 2 -ErrorAction SilentlyContinue }
+  cleanmgr /sagerun:1 | Out-Null
+}
 
 Titulo "Servicos seguros"
 $servicos = @('DiagTrack','dmwappushservice','MapsBroker','RetailDemo')

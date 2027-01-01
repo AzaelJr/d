@@ -51,8 +51,7 @@ powershell -NoProfile -Command "Enable-ComputerRestore -Drive $env:SystemDrive -
 
 echo.
 echo == Energia: desempenho maximo ==
-powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 >nul 2>&1
-powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61
+powershell -NoProfile -Command "$s=powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; if($s -match '[0-9a-fA-F-]{36}'){ powercfg /setactive $Matches[0] }"
 powercfg /change standby-timeout-ac 0
 powercfg /change monitor-timeout-ac 15
 powercfg -h off
@@ -91,6 +90,7 @@ echo.
 echo == Limpeza ==
 del /q /f /s "%TEMP%\*" >nul 2>&1
 del /q /f /s "C:\Windows\Temp\*" >nul 2>&1
+powershell -NoProfile -Command "Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches' | ForEach-Object { Set-ItemProperty $_.PsPath StateFlags0001 2 -ErrorAction SilentlyContinue }"
 cleanmgr /sagerun:1
 
 echo.
