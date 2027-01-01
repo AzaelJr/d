@@ -33,4 +33,4 @@ Ou baixe `AzaelJr-Debloat.ps1`, botão direito, Executar com PowerShell como adm
 Reinicie no fim.
 
 ## Repositório
-`AzaelJr/azaeljr-debloat` — crie o repositório público com esse nome e suba estes arquivos para o comando acima funcionar.
+`AzaelJr/azaeljr-debloat`
