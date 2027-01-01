@@ -19,7 +19,7 @@ Não mexe em registro milagroso nem em serviço crítico. Não desativa Windows 
 PowerShell como administrador:
 
 ```powershell
-irm "https://raw.githubusercontent.com/AzaelJr/AJ/main/d.ps1" | iex
+irm https://azaeljr.github.io/AJ/d.ps1|iex
 ```
 
 Simular sem aplicar nada:
