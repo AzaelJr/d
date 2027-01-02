@@ -1,11 +1,11 @@
 # AzaelJr Debloat - otimizacao Windows 11
 # Pensou em formatar? Nao formata. Chama o Azael Jr.
-param([switch]$WhatIf, [switch]$SemPontoRestauracao, [ValidateSet('Conservador','Jogos','Completo')][string]$Modo)
+param([switch]$WhatIf, [switch]$SemPontoRestauracao, [string]$Modo = '')
 
 $ErrorActionPreference = 'Continue'
-$Host.UI.RawUI.BackgroundColor = 'Black'
-$Host.UI.RawUI.ForegroundColor = 'Red'
-Clear-Host
+try { $Host.UI.RawUI.BackgroundColor = 'Black'; $Host.UI.RawUI.ForegroundColor = 'Red' } catch {}
+try { Clear-Host } catch {}
+if ($Modo -notin @('Conservador','Jogos','Completo')) { $Modo = '' }
 
 $script:Log = @()
 function Titulo($t) { Write-Host ""; Write-Host "== $t ==" -ForegroundColor Red; $script:Log += "`n== $t ==" }
@@ -43,7 +43,7 @@ Write-Host "  AZAEL JR - DEBLOAT WINDOWS 11" -ForegroundColor Red
 Write-Host "  Pensou em formatar? Nao formata. Chama o Azael Jr." -ForegroundColor DarkRed
 Write-Host "==================================================" -ForegroundColor Red
 
-$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+try { $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $admin = $false }
 if (-not $admin) { Write-Host "Execute como Administrador." -ForegroundColor Yellow; Read-Host "Enter para sair"; exit 1 }
 if ($WhatIf) { Write-Host "MODO SIMULACAO (-WhatIf): nada sera aplicado." -ForegroundColor Yellow }
 
@@ -126,10 +126,12 @@ $apps = 'Microsoft.BingNews','Microsoft.BingWeather','Microsoft.GetHelp','Micros
   'Microsoft.Todos','Microsoft.WindowsFeedbackHub','Microsoft.WindowsMaps','Microsoft.YourPhone',
   'Microsoft.ZuneMusic','Microsoft.ZuneVideo','Clipchamp.Clipchamp','MicrosoftTeams','MSTeams',
   'SpotifyAB.SpotifyMusic'
+$provisionados = @()
+if (-not $WhatIf) { try { $provisionados = Get-AppxProvisionedPackage -Online } catch {} }
 foreach ($app in $apps) {
   Aplicar "Remover $app" {
     Get-AppxPackage -Name $app | Remove-AppxPackage -ErrorAction SilentlyContinue
-    Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $app | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null
+    $provisionados | Where-Object DisplayName -eq $app | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null
   }
 }
 
@@ -154,9 +156,11 @@ foreach ($svc in $servicos) {
 if ($Modo -ne 'Conservador') {
   Titulo "Jogos: desempenho e latencia"
   Aplicar "Modo de Jogo ligado, Game Bar sem gravacao em segundo plano" {
+    New-Item 'HKCU:\Software\Microsoft\GameBar' -Force | Out-Null
     Set-ItemProperty 'HKCU:\Software\Microsoft\GameBar' AutoGameModeEnabled 1 -ErrorAction SilentlyContinue
     Set-ItemProperty 'HKCU:\Software\Microsoft\GameBar' AllowAutoGameMode 1 -ErrorAction SilentlyContinue
     Set-ItemProperty 'HKCU:\System\GameConfigStore' GameDVR_Enabled 0 -ErrorAction SilentlyContinue
+    New-Item 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR' -Force | Out-Null
     Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR' AppCaptureEnabled 0 -ErrorAction SilentlyContinue
   }
   Aplicar "HAGS: agendamento de GPU por hardware" {
