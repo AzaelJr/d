@@ -15,6 +15,10 @@ Otimização conservadora do Windows 11, no padrão Azael Jr.
 
 Não mexe em registro milagroso nem em serviço crítico. Não desativa Windows Update nem Defender.
 
+### Exemplo
+
+![AzaelJr Debloat em execução](exemplo.jpg)
+
 ## Como usar
 PowerShell como administrador:
 
