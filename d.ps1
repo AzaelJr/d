@@ -8,40 +8,17 @@ try { Clear-Host } catch {}
 if ($Modo -notin @('Conservador','Jogos','Completo')) { $Modo = '' }
 
 $script:Log = @()
-function Titulo($t) { Write-Host ""; Write-Host "== $t ==" -ForegroundColor Red; $script:Log += "`n== $t ==" }
-function Feito($t) { Write-Host "[ok] $t" -ForegroundColor DarkRed; $script:Log += "[ok] $t" }
-function Falhou($t) { Write-Host "[falhou] $t" -ForegroundColor Yellow; $script:Log += "[falhou] $t" }
+function Titulo($t) {
+  $linha = "-- " + $t.ToUpper() + " " + ("-" * [Math]::Max(0, 44 - $t.Length))
+  Write-Host ""; Write-Host $linha -ForegroundColor Red; $script:Log += "`n== $t =="
+}
+function Feito($t) { Write-Host "  [ok]    $t" -ForegroundColor Green; $script:Log += "[ok] $t" }
+function Falhou($t) { Write-Host "  [aviso] $t" -ForegroundColor Yellow; $script:Log += "[falhou] $t" }
 
-# O mago em DOS
-$mago = @'
-                  /\
-                 /  \
-                / /\ \
-               / /  \ \
-              / / /\ \ \
-             /_/ /  \ \_\
-                / /\ \
-               / /  \ \
-              | | () | |
-              | |    | |
-             /  |    |  \
-            /   |    |   \
-           |  __|    |__  |
-           | |  |    |  | |
-            \ \ |    | / /
-             \ \|    |/ /
-              | |    | |
-              | |    | |
-             /| |    | |\
-            / | |    | | \
-           *  | |    | |  *
-              |_|    |_|
-'@
-Write-Host $mago -ForegroundColor Red
-Write-Host "==================================================" -ForegroundColor Red
-Write-Host "  AZAEL JR - DEBLOAT WINDOWS 11" -ForegroundColor Red
-Write-Host "  Pensou em formatar? Nao formata. Chama o Azael Jr." -ForegroundColor DarkRed
-Write-Host "==================================================" -ForegroundColor Red
+Write-Host "================================================" -ForegroundColor Red
+Write-Host "  AZAEL JR :: DEBLOAT WINDOWS 11" -ForegroundColor White
+Write-Host "  Pensou em formatar? Nao formata." -ForegroundColor DarkGray
+Write-Host "================================================" -ForegroundColor Red
 
 try { $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $admin = $false }
 if (-not $admin) { Write-Host "Execute como Administrador." -ForegroundColor Yellow; Read-Host "Enter para sair"; exit 1 }
@@ -49,11 +26,11 @@ if ($WhatIf) { Write-Host "MODO SIMULACAO (-WhatIf): nada sera aplicado." -Foreg
 
 if (-not $Modo) {
   Write-Host ""
-  Write-Host "Escolha o modo:" -ForegroundColor Red
-  Write-Host "  1) Conservador - limpeza, privacidade e visual leve"
-  Write-Host "  2) Jogos       - conservador + desempenho pra jogos (padrao PC gamer)"
-  Write-Host "  3) Completo    - jogos + rede completa e reparo do Windows"
-  $escolha = Read-Host "Digite 1, 2 ou 3 (Enter = 2)"
+  Write-Host "  [1] Conservador   limpeza e privacidade"
+  Write-Host "  [2] Jogos         desempenho e latencia"
+  Write-Host "  [3] Completo      jogos + rede + reparo"
+  Write-Host ""
+  $escolha = Read-Host "  Escolha [1-3], Enter = 2"
   $Modo = switch ($escolha) { '1' {'Conservador'} '3' {'Completo'} default {'Jogos'} }
 }
 Write-Host "Modo: $Modo" -ForegroundColor Red
